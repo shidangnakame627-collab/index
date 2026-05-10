@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陸上記録帳</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="rikujou_record_book.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>陸上記録帳</h1>
+
+    <button id="darkModeBtn">🌙 ダークモード</button>
+</header>
+
+<section class="distance-section">
+    <h2>距離選択</h2>
+
+    <select id="distanceSelect"></select>
+
+    <input type="number" id="newDistance" placeholder="距離追加(m)">
+    <button onclick="addDistance()">追加</button>
+</section>
+
+<section class="record-section">
+    <h2>記録追加</h2>
+
+    <input type="date" id="recordDate">
+
+    <input type="number" id="recordTime" placeholder="タイム(秒)">
+
+    <textarea id="memo" placeholder="メモ"></textarea>
+
+    <div id="lapInputs"></div>
+
+    <button onclick="saveRecord()">保存</button>
+</section>
+
+<section>
+    <h2>自己ベスト</h2>
+    <div id="bestRecord"></div>
+</section>
+
+<section>
+    <h2>ランキング</h2>
+    <div id="ranking"></div>
+</section>
+
+<section>
+    <h2>月別平均</h2>
+    <div id="monthlyAverage"></div>
+</section>
+
+<section>
+    <h2>グラフ</h2>
+    <canvas id="recordChart"></canvas>
+</section>
+
+<section>
+    <h2>記録一覧</h2>
+    <div id="recordList"></div>
+</section>
+
+<section>
+    <h2>データ管理</h2>
+
+    <button onclick="exportJSON()">JSON出力</button>
+    <button onclick="exportCSV()">CSV出力</button>
+
+    <input type="file" id="importFile">
+    <button onclick="importJSON()">JSON読み込み</button>
+</section>
+
+<script src="rikujou_record_book.js"></script>
+
+</body>
+</html>
